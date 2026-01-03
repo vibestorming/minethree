@@ -3,6 +3,7 @@ import { Sky } from "@react-three/drei";
 import { Physics } from "@react-three/cannon";
 import { Ground } from "@components/Ground";
 import { Camera } from "@components/Camera";
+import { Player } from "@components/Player";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <ambientLight intensity={0.5} />
       <Camera />
       <Physics>
+        <Player />
         <Ground />
       </Physics>
     </Canvas>

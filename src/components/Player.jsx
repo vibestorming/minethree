@@ -1,0 +1,71 @@
+import { useSphere } from "@react-three/cannon";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import { Vector3 } from "three";
+import { useKeyboard } from "@hooks/useKeyboard";
+
+const PLAYER_WALK_SPEED = 5;
+const PLAYER_RUN_SPEED = 10;
+
+export const Player = () => {
+  const { moveBackward, moveForward, moveLeft, moveRight, run } = useKeyboard();
+
+  const { camera } = useThree();
+  const [ref, api] = useSphere(() => ({
+    mass: 1,
+    type: "Dynamic",
+    position: [0, 0.5, 0],
+  }));
+
+  // Subscribe to the player's position to update the camera position on demand,
+  // ensuring the camera follows the player.
+  const pos = useRef([0, 0, 0]);
+  useEffect(() => {
+    api.position.subscribe((p) => {
+      pos.current = p;
+    });
+  }, [api.position]);
+
+  const velocity = useRef([0, 0, 0]);
+  useEffect(() => {
+    api.velocity.subscribe((v) => {
+      velocity.current = v;
+    });
+  }, [api.velocity]);
+
+  useFrame(() => {
+    camera.position.copy(
+      new Vector3(
+        pos.current[0], // x
+        pos.current[1], // y
+        pos.current[2] // z
+      )
+    );
+
+    const direction = new Vector3();
+
+    const frontVector = new Vector3(
+      0,
+      0,
+      (moveBackward ? 1 : 0) - (moveForward ? 1 : 0)
+    );
+
+    const sideVector = new Vector3(
+      (moveLeft ? 1 : 0) - (moveRight ? 1 : 0),
+      0,
+      0
+    );
+
+    // Use both vectors, subtract them, normalize the result,
+    // and take the camera direction to determine the player direction.
+    direction
+      .subVectors(frontVector, sideVector)
+      .normalize()
+      .multiplyScalar(run ? PLAYER_RUN_SPEED : PLAYER_WALK_SPEED)
+      .applyEuler(camera.rotation);
+
+    api.velocity.set(direction.x, velocity.current[1], direction.z);
+  });
+
+  return <mesh ref={ref} />;
+};
