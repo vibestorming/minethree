@@ -6,9 +6,11 @@ import { useKeyboard } from "@hooks/useKeyboard";
 
 const PLAYER_WALK_SPEED = 5;
 const PLAYER_RUN_SPEED = 10;
+const PLAYER_JUMP_FORCE = 7;
 
 export const Player = () => {
-  const { moveBackward, moveForward, moveLeft, moveRight, run } = useKeyboard();
+  const { moveBackward, moveForward, moveLeft, moveRight, jump, run } =
+    useKeyboard();
 
   const { camera } = useThree();
   const [ref, api] = useSphere(() => ({
@@ -65,6 +67,14 @@ export const Player = () => {
       .applyEuler(camera.rotation);
 
     api.velocity.set(direction.x, velocity.current[1], direction.z);
+
+    if (jump && Math.abs(velocity.current[1]) < 0.05) {
+      api.velocity.set(
+        velocity.current[0],
+        PLAYER_JUMP_FORCE,
+        velocity.current[2]
+      );
+    }
   });
 
   return <mesh ref={ref} />;
