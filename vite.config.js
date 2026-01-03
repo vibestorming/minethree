@@ -12,6 +12,7 @@ export default defineConfig({
     alias: {
       "@components": path.resolve(__dirname, "./src/components"),
       "@hooks": path.resolve(__dirname, "./src/hooks"),
+      "@textures": path.resolve(__dirname, "./src/textures"),
     },
   },
 });
