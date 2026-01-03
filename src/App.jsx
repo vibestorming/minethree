@@ -3,11 +3,9 @@ import { Sky } from "@react-three/drei";
 
 function App() {
   return (
-    <div>
-      <Canvas>
-        <Sky />
-      </Canvas>
-    </div>
+    <Canvas>
+      <Sky />
+    </Canvas>
   );
 }
 
