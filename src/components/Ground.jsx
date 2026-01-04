@@ -1,6 +1,5 @@
 import { usePlane } from "@react-three/cannon";
-import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 
 export function Ground() {
   const [ref, api] = usePlane(() => ({
@@ -17,7 +16,7 @@ export function Ground() {
 
   return (
     <mesh ref={ref}>
-      <planeGeometry attach="geometry" args={[100, 100]} />
+      <planeGeometry attach="geometry" args={[200, 200]} />
       <meshStandardMaterial attach="material" color="lightgray" />
     </mesh>
   );
