@@ -40,7 +40,6 @@ export const TextureSelector = () => {
     if (selectedTexture) {
       const [textureName] = selectedTexture;
       setTexture(textureName);
-      console.log(selectedTexture);
     }
   }, [
     dirt,

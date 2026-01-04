@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { Vector3 } from "three";
 import { useKeyboard } from "@hooks/useKeyboard";
+import { useStore, setPlayerPosition } from "@hooks/useStore";
 
 const PLAYER_WALK_SPEED = 5;
 const PLAYER_RUN_SPEED = 10;
@@ -13,10 +14,12 @@ export const Player = () => {
     useKeyboard();
 
   const { camera } = useThree();
+  const playerStartPos = useStore((state) => state.playerStartPos);
+
   const [ref, api] = useSphere(() => ({
     mass: 1,
     type: "Dynamic",
-    position: [0, 0.5, 0],
+    position: playerStartPos,
   }));
 
   // Subscribe to the player's position to update the camera position on demand,
@@ -25,6 +28,7 @@ export const Player = () => {
   useEffect(() => {
     api.position.subscribe((p) => {
       pos.current = p;
+      setPlayerPosition(p);
     });
   }, [api.position]);
 
