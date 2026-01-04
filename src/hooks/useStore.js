@@ -3,15 +3,7 @@ import { nanoid } from "nanoid";
 
 export const useStore = create((set) => ({
   texture: "dirt",
-  blocks: [
-    { id: nanoid(), pos: [2, 0, 2], texture: "dirt" },
-    { id: nanoid(), pos: [2, 0, 1], texture: "dirt" },
-    { id: nanoid(), pos: [2, 1, 1], texture: "dirt" },
-
-    { id: nanoid(), pos: [2, 0, 0], texture: "dirt" },
-    { id: nanoid(), pos: [2, 1, 0], texture: "dirt" },
-    { id: nanoid(), pos: [2, 2, 0], texture: "dirt" },
-  ],
+  blocks: [],
   addBlock: (x, y, z) => {
     set((state) => ({
       blocks: [
@@ -31,7 +23,9 @@ export const useStore = create((set) => ({
       }),
     }));
   },
-  setTexture: () => {},
+  setTexture: (texture) => {
+    set(() => ({ texture }));
+  },
   saveWorld: () => {},
   resetWorld: () => {},
 }));

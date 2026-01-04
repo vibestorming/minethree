@@ -30,3 +30,32 @@ body {
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
 }
+
+.texture-selector {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.texture-selector img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.texture-selector img.active {
+  border: 3px solid #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}

@@ -1,5 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { GameWorld } from "@components/GameWorld";
+import { TextureSelector } from "@components/TextureSelector";
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
         <GameWorld />
       </Canvas>
       <div className="pointer">+</div>
+      <TextureSelector />
     </>
   );
 }
