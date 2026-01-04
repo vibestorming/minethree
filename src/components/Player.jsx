@@ -6,7 +6,7 @@ import { useKeyboard } from "@hooks/useKeyboard";
 
 const PLAYER_WALK_SPEED = 5;
 const PLAYER_RUN_SPEED = 10;
-const PLAYER_JUMP_FORCE = 7;
+const PLAYER_JUMP_FORCE = 5;
 
 export const Player = () => {
   const { moveBackward, moveForward, moveLeft, moveRight, jump, run } =

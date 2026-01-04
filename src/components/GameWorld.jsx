@@ -6,6 +6,7 @@ import { Camera } from "@components/Camera";
 import { Player } from "@components/Player";
 import { Moon } from "@components/Moon";
 import { useRef } from "react";
+import { Blocks } from "@components/Blocks";
 
 const GAME_SPEED = 24; // 1 real hour = 24 game hours
 
@@ -83,6 +84,7 @@ export function GameWorld() {
       <ambientLight ref={ambientRef} />
       <Camera />
       <Physics>
+        <Blocks />
         <Player />
         <Ground />
       </Physics>
