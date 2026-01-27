@@ -51,7 +51,7 @@ export function GameWorld() {
     if (ambientRef.current) {
       ambientRef.current.intensity = Math.max(
         0.1,
-        Math.min(0.6, sunY / radius)
+        (sunY / radius) * 1.25
       );
     }
 
