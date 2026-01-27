@@ -10,10 +10,11 @@ const PLAYER_RUN_SPEED = 10;
 const PLAYER_JUMP_FORCE = 5;
 
 export const Player = () => {
-  const { moveBackward, moveForward, moveLeft, moveRight, jump, run } =
+  const { moveBackward, moveForward, moveLeft, moveRight, jump, run, resetWorld } =
     useKeyboard();
 
   const { camera } = useThree();
+  const resetWorldAction = useStore((state) => state.resetWorld);
   const playerStartPos = useStore((state) => state.playerStartPos);
 
   const [ref, api] = useSphere(() => ({
@@ -38,6 +39,14 @@ export const Player = () => {
       velocity.current = v;
     });
   }, [api.velocity]);
+
+  useEffect(() => {
+    if (resetWorld) {
+      resetWorldAction();
+      api.position.set(0, 1, 0);
+      api.velocity.set(0, 0, 0);
+    }
+  }, [resetWorld, resetWorldAction, api]);
 
   useFrame(() => {
     camera.position.copy(

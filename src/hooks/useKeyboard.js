@@ -7,6 +7,7 @@ const ACTIONS_KEYBOARD_MAP = {
   KeyD: "moveRight",
   Space: "jump",
   ShiftLeft: "run",
+  KeyR: "resetWorld",
   Digit1: "dirt",
   Digit2: "oakLog",
   Digit3: "oakPlanks",
@@ -35,6 +36,7 @@ export const useKeyboard = () => {
     sand: false,
     glass: false,
     snow: false,
+    resetWorld: false,
   });
 
   useEffect(() => {

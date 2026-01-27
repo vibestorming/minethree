@@ -57,6 +57,7 @@ Before you begin, ensure you have the following installed on your system:
 - **Remove Block**: `Left-Click`
 - **Place Block**: `Right-Click`
 - **Select Block Type**: `1` - `9`
+- **Reset World**: `R`
 
 ## License
 

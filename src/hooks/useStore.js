@@ -55,4 +55,14 @@ export const useStore = create((set) => ({
       return state;
     });
   },
+  resetWorld: () => {
+    set(() => {
+      setLocalStorage("world", []);
+      setLocalStorage("player", [0, 1, 0]);
+      playerPosition = [0, 1, 0];
+      return {
+        blocks: [],
+      };
+    });
+  },
 }));
